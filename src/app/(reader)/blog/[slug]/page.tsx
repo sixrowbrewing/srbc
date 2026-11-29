@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { findInternationalGuide, internationalPath } from "@/content/international-guides";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -94,7 +95,14 @@ export default async function PostPage({ params }: PageProps) {
 
   if (!post) notFound();
 
-  const consultingLink = consultingLinks[post.slug];
+  const internationalGuide = findInternationalGuide(post.slug);
+  const consultingLink = internationalGuide
+    ? {
+        href: `${internationalPath}?source=${internationalGuide.slug}`,
+        label: "Explore international brewery consulting",
+        description: "Get help assessing feasibility, comparing equipment or sizing your brewery.",
+      }
+    : consultingLinks[post.slug];
 
   // Rendered at the image's own aspect ratio — cover images are often
   // infographics, and a forced crop cuts off their headings and footers.
