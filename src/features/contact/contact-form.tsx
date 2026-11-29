@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  MAX_MESSAGE,
   validateContact,
   validateField,
   type ContactErrors,
@@ -72,7 +73,13 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function ContactForm() {
+export function ContactForm({
+  international = false,
+  guideSource,
+}: {
+  international?: boolean;
+  guideSource?: string;
+} = {}) {
   const [form, setForm] = useState<ContactFields>(initial);
   const [fieldErrors, setFieldErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -114,7 +121,24 @@ export function ContactForm() {
     e.preventDefault();
     setError(null);
 
+    const formElement = e.currentTarget;
+    const details = new FormData(formElement);
+    const message = international
+      ? [
+          ...[
+            ["Project type", "projectType"],
+            ["Project stage", "projectStage"],
+            ["Planned volume", "plannedVolume"],
+            ["Target opening", "targetOpening"],
+          ].map(([label, name]) => `${label}: ${String(details.get(name) ?? "").trim() || "Not provided"}`),
+          `Guide source: ${guideSource ?? "International consulting page"}`,
+          "",
+          form.message.trim(),
+        ].join("\n")
+      : form.message.trim();
     const errors = validateContact(form);
+    const messageError = validateField("message", message);
+    if (messageError) errors.message = messageError;
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setStatus("idle");
@@ -132,7 +156,7 @@ export function ContactForm() {
           email: form.email.trim(),
           phone: form.phone.trim(),
           location: form.location.trim(),
-          message: form.message.trim(),
+          message,
         }),
       });
 
@@ -147,6 +171,7 @@ export function ContactForm() {
       }
 
       setStatus("success");
+      formElement.reset();
       setForm(initial);
       toast.success("Thanks! We’ll be in touch soon.");
     } catch {
@@ -166,11 +191,12 @@ export function ContactForm() {
         id="contact-form-title"
         className="font-heading text-2xl font-semibold text-foreground"
       >
-        Send us a message
+        {international ? "Project inquiry" : "Send us a message"}
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Tell us about your brewing goals — we typically reply within one
-        business day.
+        {international
+          ? "Share whatever is known about your project."
+          : "Tell us about your brewing goals — we typically reply within one business day."}
       </p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -222,13 +248,13 @@ export function ContactForm() {
               </InfoPopover>
             }
           >
-            Location
+            {international ? "Project country or location" : "Location"}
           </FieldLabel>
           <Input
             id="location"
             name="location"
             autoComplete="address-level2"
-            placeholder="e.g. Pune, Maharashtra"
+            placeholder={international ? "Country or city and country" : "e.g. Pune, Maharashtra"}
             value={form.location}
             onChange={handleChange("location")}
             onBlur={handleBlur("location")}
@@ -257,6 +283,18 @@ export function ContactForm() {
           />
           <FieldError id="phone-error" message={fieldErrors.phone} />
         </div>
+        {international && [
+          { name: "projectType", label: "Project type", placeholder: "e.g. Resort brewery" },
+          { name: "projectStage", label: "Project stage", placeholder: "e.g. Comparing sites" },
+          { name: "plannedVolume", label: "Planned production and units", placeholder: "e.g. 500 L per week" },
+          { name: "targetOpening", label: "Target opening", placeholder: "e.g. June 2027" },
+        ].map(({ name, label, placeholder }) => (
+          <div key={name} className="space-y-2">
+            <FieldLabel htmlFor={name}>{label}</FieldLabel>
+            <Input id={name} name={name} placeholder={placeholder} maxLength={100} />
+          </div>
+        ))}
+
         <div className="space-y-2 sm:col-span-2">
           <FieldLabel htmlFor="message" required>
             Message
@@ -265,6 +303,7 @@ export function ContactForm() {
             id="message"
             name="message"
             placeholder="Tell us about your project..."
+            maxLength={international ? MAX_MESSAGE - 600 : undefined}
             value={form.message}
             onChange={handleChange("message")}
             onBlur={handleBlur("message")}
@@ -274,6 +313,12 @@ export function ContactForm() {
           />
           <FieldError id="message-error" message={fieldErrors.message} />
         </div>
+
+        {status === "success" && (
+          <p role="status" className="text-sm font-medium text-primary sm:col-span-2">
+            Inquiry sent. Thank you for getting in touch.
+          </p>
+        )}
 
         {error && (
           <p

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { internationalPath } from "@/content/international-guides";
 import { Container } from "@/components/shared/container";
 import { CtaSection } from "@/components/shared/cta-section";
 import { PageHero } from "@/features/services/page-hero";
@@ -33,6 +35,12 @@ export default function ServicesPage() {
       <section className="py-16 md:py-24" aria-label="All services">
         <Container>
           <ServicesGrid />
+          <p className="mt-10 text-center text-muted-foreground">
+            Planning a brewery outside India?{" "}
+            <Link href={internationalPath} className="font-semibold text-primary underline underline-offset-4">
+              Explore international brewery consulting
+            </Link>
+          </p>
         </Container>
       </section>
       <CtaSection
