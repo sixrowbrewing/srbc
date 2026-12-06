@@ -13,6 +13,12 @@ export const heroContent = {
   image: microbreweryImage,
 };
 
+export const homepagePlanningLinks = [
+  { label: "Estimate brewery setup costs", href: "/blog/how-much-does-it-cost-to-start-a-microbrewery-in-india-2026-guide-introduction" },
+  { label: "Calculate brewery ROI", href: "/blog/brewery-roi-calculator#brewery-roi-calculator" },
+  { label: "Explore international consulting", href: "/services/international" },
+];
+
 export const whyChooseContent = {
   title: "Brewing expertise, end to end",
   description:

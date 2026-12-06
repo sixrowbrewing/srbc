@@ -30,11 +30,11 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <ServicesPreviewSection />
       <WhyChooseSection />
       <SeoContentSection />
-      <ServicesPreviewSection />
       <CtaSection
-        title="Ready to brew something extraordinary?"
+        title="Tell us about your brewery project"
         description="Whether you're launching a microbrewery, scaling production, or developing a breakthrough recipe — let's talk."
         primary={{ label: "Start your project", href: "/contact" }}
       />
