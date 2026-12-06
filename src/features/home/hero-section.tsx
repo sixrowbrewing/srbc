@@ -13,7 +13,7 @@ export function HeroSection() {
             <p className="text-sm font-semibold text-accent">{heroContent.eyebrow}</p>
             <h1
               id="hero-title"
-              className="mt-4 max-w-2xl font-heading text-display-xl font-semibold tracking-tight text-balance lg:text-display-2xl"
+              className="mt-4 max-w-2xl font-heading text-display-xl font-semibold tracking-tight text-balance"
             >
               {heroContent.title.replace("\n", " ")}
             </h1>
