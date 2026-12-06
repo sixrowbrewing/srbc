@@ -21,6 +21,7 @@ export function Navigation() {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -44,7 +45,10 @@ export function Navigation() {
       }
     };
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsServicesOpen(false);
+      if (event.key === "Escape") {
+      setIsServicesOpen(false);
+      servicesButtonRef.current?.focus();
+    }
     };
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleKey);
@@ -86,9 +90,8 @@ export function Navigation() {
               <button
                 type="button"
                 onClick={() => setIsServicesOpen((open) => !open)}
-                onMouseEnter={() => setIsServicesOpen(true)}
+                ref={servicesButtonRef}
                 aria-expanded={isServicesOpen}
-                aria-haspopup="true"
                 aria-controls="services-megamenu"
                 className={cn(
                   "inline-flex items-center gap-1 text-sm font-medium transition-colors",
@@ -110,7 +113,6 @@ export function Navigation() {
               {isServicesOpen && (
                 <div
                   id="services-megamenu"
-                  onMouseLeave={() => setIsServicesOpen(false)}
                   className="absolute right-0 top-full z-50 mt-3 w-[min(92vw,640px)] animate-fade-in rounded-2xl border border-border bg-card p-3 shadow-lg ring-1 ring-black/[0.02]"
                 >
                   <ul className="grid grid-cols-2 gap-1">
@@ -209,7 +211,7 @@ export function Navigation() {
         <button
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
@@ -221,7 +223,7 @@ export function Navigation() {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-border bg-background md:hidden"
+          className="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-border bg-background md:max-h-[calc(100dvh-6rem)] lg:hidden"
         >
           <Container className="py-4">
             <ul className="flex flex-col gap-1">
@@ -263,6 +265,11 @@ export function Navigation() {
                     </li>
                   </ul>
                 )}
+              </li>
+              <li>
+                <Link href="/services/international" className="block rounded-md px-3 py-3 text-base font-medium text-foreground hover:bg-muted">
+                  International consulting
+                </Link>
               </li>
               <li>
                 <Link href="/tools" onClick={() => setIsMenuOpen(false)} className="block rounded-md px-3 py-3 text-base font-medium text-foreground hover:bg-muted">
