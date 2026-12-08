@@ -35,7 +35,7 @@ export function BeerCostCalculator() {
             {currencies.map((value) => <option key={value}>{value}</option>)}
           </select>
         </label>
-        <label className="block space-y-2"><span className="block text-sm font-medium">Beer cost per keg</span>
+        <label className="block space-y-2"><span className="block text-sm font-medium">Total keg cost</span>
           <Input type="number" inputMode="decimal" min="0" step="any" value={kegCost} onChange={(event) => setKegCost(event.target.value)} />
           <span className="block text-sm text-muted-foreground">Enter the total cost of the beer in one keg. If you buy it by the litre, multiply the price per litre by the keg volume.</span>
         </label>
