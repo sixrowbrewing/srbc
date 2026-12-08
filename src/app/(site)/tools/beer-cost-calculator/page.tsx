@@ -30,7 +30,11 @@ export default function BeerCostPage() {
           <li><strong>Scale the waste cost to a month and year.</strong> At 20 kegs per month, the 330 mL scenario costs ₹10,000.00 per month and ₹1,20,000.00 per year. The 500 mL scenario costs ₹6,792.45 per month and ₹81,509.43 per year. Each scenario assumes all 20 kegs are served in that glass size.</li>
           <li><strong>Estimate the lost gross profit if a selling price is entered.</strong> Multiply the lost glass count by the selling price, then subtract the cost of beer wasted. At ₹200 for a 330 mL glass, the estimate is ₹2,025.25 per keg. At ₹300 for a 500 mL glass, it is ₹1,358.49 per keg. This assumes you could sell the additional pours.</li>
         </ol>
-        <p>Use the actual liquid served, excluding foam. Enter the purchase cost of the beer, excluding any refundable keg deposit, or your production cost for the filled keg. The estimate excludes additional serving costs such as dispense gas and labour.</p>
+        <h3 className="pt-3 font-heading text-xl font-semibold">What is keg yield?</h3>
+        <p>Keg yield is the share of beer in the keg that ends up in customers’ glasses. To calculate it, divide the litres served by the litres in the keg and multiply by 100.</p>
+        <p>With a 330 mL serving and 30 mL of waste, every 360 mL taken from the keg gives you 330 mL to sell. The estimated yield is 330 ÷ 360 × 100 = 91.67%. From a 50 L keg, that means about 45.83 L served and 4.17 L wasted.</p>
+        <p>With a 500 mL serving and the same 30 mL of waste, the estimated yield is 500 ÷ 530 × 100 = 94.34%. That gives about 47.17 L served and 2.83 L wasted. The same waste per pour takes a smaller share of the larger pour.</p>
+        <p>To measure actual yield, total the liquid volume served from a finished keg and divide it by the starting beer volume. That captures losses you might miss in a per-pour estimate, such as line clearing, samples, or beer left behind.</p>
         <p>Need help reducing draught losses? <Link href="/services/dispense" className="font-semibold text-primary underline underline-offset-4">Explore draught system consulting</Link>.</p>
       </section>
     </Container>
