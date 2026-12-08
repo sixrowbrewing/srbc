@@ -37,6 +37,7 @@ export function BeerCostCalculator() {
         </label>
         <label className="block space-y-2"><span className="block text-sm font-medium">Beer cost per keg</span>
           <Input type="number" inputMode="decimal" min="0" step="any" value={kegCost} onChange={(event) => setKegCost(event.target.value)} />
+          <span className="block text-sm text-muted-foreground">Enter the total cost of the beer in one keg. If you buy it by the litre, multiply the price per litre by the keg volume.</span>
         </label>
         <label className="block space-y-2"><span className="block text-sm font-medium">Beer in the keg (L)</span>
           <Input type="number" inputMode="decimal" min="0.001" step="any" value={kegLitres} onChange={(event) => setKegLitres(event.target.value)} />
@@ -92,9 +93,9 @@ export function BeerCostCalculator() {
                       {[
                         ["Glasses per keg without waste", quantity.format(glassesWithoutLoss)],
                         ["Glasses per keg with waste", quantity.format(glassesWithLoss)],
-                        ["Lost overhead per keg", period(lostBeerCost, 1)],
-                        ["Lost overhead per month", validKegs ? period(lostBeerCost, kegs) : "—"],
-                        ["Lost overhead per year", validKegs ? period(lostBeerCost, kegs * 12) : "—"],
+                        ["Cost of beer wasted per keg", period(lostBeerCost, 1)],
+                        ["Cost of beer wasted per month", validKegs ? period(lostBeerCost, kegs) : "—"],
+                        ["Cost of beer wasted per year", validKegs ? period(lostBeerCost, kegs * 12) : "—"],
                         ["Profit loss per keg", period(profitLoss, 1)],
                         ["Profit loss per month", validKegs ? period(profitLoss, kegs) : "—"],
                         ["Profit loss per year", validKegs ? period(profitLoss, kegs * 12) : "—"],

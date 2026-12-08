@@ -22,7 +22,7 @@ export default function BeerCostPage() {
       <section className="mt-12 max-w-3xl space-y-3" aria-labelledby="calculation-method">
         <h2 id="calculation-method" className="font-heading text-2xl font-semibold">How the estimate works</h2>
         <p>This tool follows the Beer Cost worksheet in McDantim’s Beverage Cost Analysis. It divides keg volume by the liquid served per glass, then divides it again by the liquid served plus waste per glass. The difference in glass counts drives the two cost estimates.</p>
-        <p>Use the liquid volume actually served. Waste means beer discarded during pouring, including liquid lost to foaming. For in-house beer, enter the production cost of the filled keg. The workbook calculates profit loss as lost glasses multiplied by selling price, minus lost overhead. Use this as the workbook’s estimate. Its gas savings formulas are outside this beer-cost calculation.</p>
+        <p>Use the liquid volume actually served. Waste means beer discarded during pouring, including liquid lost to foaming. For in-house beer, enter the production cost of the filled keg. The workbook calculates profit loss as lost glasses multiplied by selling price, minus the cost of beer wasted. Use this as the workbook’s estimate. Its gas savings formulas are outside this beer-cost calculation.</p>
         <p>Need help reducing draught losses? <Link href="/services/dispense" className="font-semibold text-primary underline underline-offset-4">Explore draught system consulting</Link>.</p>
       </section>
     </Container>
