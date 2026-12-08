@@ -7,10 +7,10 @@ const servings = [330, 500] as const;
 const currencies = ["INR", "USD", "EUR", "GBP"] as const;
 
 export function BeerCostCalculator() {
-  const [kegCost, setKegCost] = useState("95");
-  const [kegLitres, setKegLitres] = useState("58.673882652");
-  const [currency, setCurrency] = useState<(typeof currencies)[number]>("USD");
-  const [waste, setWaste] = useState(["88.7206", "88.7206"]);
+  const [kegCost, setKegCost] = useState("6000");
+  const [kegLitres, setKegLitres] = useState("50");
+  const [currency, setCurrency] = useState<(typeof currencies)[number]>("INR");
+  const [waste, setWaste] = useState(["30", "30"]);
   const [monthlyKegs, setMonthlyKegs] = useState("20");
   const [prices, setPrices] = useState(["", ""]);
 
@@ -71,7 +71,6 @@ export function BeerCostCalculator() {
           {servings.map((serving, index) => {
             const loss = Number(waste[index]);
             const valid = validKeg && waste[index] !== "" && loss >= 0 && Number.isFinite(serving + loss);
-            // McDantim Beer Cost worksheet, Calculations!C38:C47, with metric measures.
             const kegMl = litres * 1000;
             const glassesWithoutLoss = kegMl / serving;
             const glassesWithLoss = kegMl / (serving + loss);
@@ -111,7 +110,7 @@ export function BeerCostCalculator() {
             );
           })}
         </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">Glass counts are theoretical. Enter a selling price to see the workbook’s profit-loss results. The currency selector changes the display without converting amounts.</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">Glass counts are theoretical. Enter a selling price to see the estimated profit loss. The currency selector changes the display without converting amounts.</p>
       </div>
     </div>
   );
