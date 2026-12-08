@@ -120,7 +120,6 @@ export function BeerCostCalculator() {
             );
           })}
         </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">Glass counts are theoretical. Enter a selling price to see the estimated profit loss. The currency selector changes the display without converting amounts.</p>
       </div>
     </div>
   );
