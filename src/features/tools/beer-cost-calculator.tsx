@@ -21,6 +21,11 @@ export function BeerCostCalculator() {
   const validKeg = kegCost !== "" && kegLitres !== "" && cost >= 0 && litres > 0 &&
     Number.isFinite(cost) && Number.isFinite(litres) && Number.isFinite(litres * 1000);
   const money = new Intl.NumberFormat("en-IN", { style: "currency", currency });
+  const percentage = new Intl.NumberFormat("en-IN", {
+    style: "percent",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
   const quantity = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 });
 
   return (
@@ -73,7 +78,9 @@ export function BeerCostCalculator() {
             const valid = validKeg && waste[index] !== "" && loss >= 0 && Number.isFinite(serving + loss);
             const kegMl = litres * 1000;
             const glassesWithoutLoss = kegMl / serving;
-            const glassesWithLoss = kegMl / (serving + loss);
+            const volumePerPour = serving + loss;
+            const glassesWithLoss = kegMl / volumePerPour;
+            const kegYield = serving / volumePerPour;
             const lostGlasses = glassesWithoutLoss - glassesWithLoss;
             const lostBeerCost = lostGlasses * (cost / kegMl) * serving;
             const price = Number(prices[index]);
@@ -82,7 +89,7 @@ export function BeerCostCalculator() {
               : null;
             const period = (amount: number | null, multiplier: number) =>
               amount === null || !Number.isFinite(amount * multiplier) ? "—" : money.format(amount * multiplier);
-            const fitsKeg = litres * 1000 >= serving + loss;
+            const fitsKeg = kegMl >= volumePerPour;
             return (
               <section key={serving} aria-label={`${serving} mL glass results`} className="rounded-2xl border border-border bg-card p-5">
                 <h3 className="font-heading text-xl font-semibold">{serving} mL glass</h3>
@@ -92,6 +99,7 @@ export function BeerCostCalculator() {
                       {[
                         ["Glasses per keg without waste", quantity.format(glassesWithoutLoss)],
                         ["Glasses per keg with waste", quantity.format(glassesWithLoss)],
+                        ["Estimated keg yield", percentage.format(kegYield)],
                         ["Cost of beer wasted per keg", period(lostBeerCost, 1)],
                         ["Cost of beer wasted per month", validKegs ? period(lostBeerCost, kegs) : "—"],
                         ["Cost of beer wasted per year", validKegs ? period(lostBeerCost, kegs * 12) : "—"],
