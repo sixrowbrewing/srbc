@@ -15,14 +15,19 @@ export default function BeerCostPage() {
     <Container size="wide" className="py-12 md:py-20">
       <Link href="/tools" className="text-sm font-semibold text-primary underline underline-offset-4">All brewing tools</Link>
       <h1 className="mt-4 font-heading text-display-xl font-semibold tracking-tight">Draught beer cost calculator</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-4 max-w-3xl text-left text-lg leading-relaxed text-muted-foreground">
         Compare 330 mL and 500 mL glasses side by side. Enter the amount of liquid beer you lose with each pour. The starting values match the worked example below.
       </p>
-      <section className="mt-8" aria-label="Beer cost calculator"><BeerCostCalculator /></section>
-      <section className="mt-12 max-w-3xl space-y-3" aria-labelledby="calculation-method">
+      <section className="mt-8" aria-label="Beer cost calculator" aria-describedby="beer-cost-note">
+        <BeerCostCalculator />
+        <p id="beer-cost-note" className="mt-4 max-w-3xl text-left text-sm leading-relaxed text-muted-foreground">
+          Glass counts are theoretical. Enter a selling price to see the estimated profit loss. The currency selector changes the display without converting amounts.
+        </p>
+      </section>
+      <section className="mt-12 max-w-3xl space-y-3 text-left leading-relaxed" aria-labelledby="calculation-method">
         <h2 id="calculation-method" className="font-heading text-2xl font-semibold">How the estimate works</h2>
         <p>Start with a 50 L keg costing ₹6,000, or ₹120 per litre. Assume 30 mL of beer is wasted with each pour and you use 20 kegs per month.</p>
-        <ol className="list-decimal space-y-4 pl-6 leading-relaxed">
+        <ol className="list-decimal space-y-4 pl-6">
           <li><strong>Convert the keg volume and find the unit cost.</strong> 50 L × 1,000 = 50,000 mL. ₹6,000 ÷ 50,000 mL = ₹0.12 per mL.</li>
           <li><strong>Find the theoretical glasses per keg without waste.</strong> Divide 50,000 mL by the liquid served. For 330 mL, that gives 151.52 glasses. For 500 mL, it gives 100.00 glasses.</li>
           <li><strong>Add the wasted beer to each pour.</strong> A 330 mL glass uses 330 + 30 = 360 mL, giving 50,000 ÷ 360 = 138.89 glasses. A 500 mL glass uses 500 + 30 = 530 mL, giving 50,000 ÷ 530 = 94.34 glasses.</li>
