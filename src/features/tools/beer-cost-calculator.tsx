@@ -34,7 +34,7 @@ export function BeerCostCalculator() {
         <h2 className="font-heading text-2xl font-semibold">Keg and pour inputs</h2>
         <div className="space-y-5 rounded-2xl border border-border bg-card p-5 sm:p-7">
           <label className="block space-y-2"><span className="block text-sm font-medium">Currency</span>
-            <select className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm" value={currency} onChange={(event) => {
+            <select className="h-11 w-full rounded-md border border-input bg-background px-3 text-center text-sm" value={currency} onChange={(event) => {
               const selected = currencies.find((value) => value === event.target.value);
               if (selected) setCurrency(selected);
             }}>
@@ -42,27 +42,27 @@ export function BeerCostCalculator() {
             </select>
           </label>
           <label className="block space-y-2"><span className="block text-sm font-medium">Total keg cost</span>
-            <Input type="number" inputMode="decimal" min="0" step="any" value={kegCost} onChange={(event) => setKegCost(event.target.value)} />
+            <Input className="text-center" type="number" inputMode="decimal" min="0" step="any" value={kegCost} onChange={(event) => setKegCost(event.target.value)} />
             <span className="block text-sm text-muted-foreground">Enter the total cost of the beer in one keg. If you buy it by the litre, multiply the price per litre by the keg volume.</span>
           </label>
           <label className="block space-y-2"><span className="block text-sm font-medium">Beer in the keg (L)</span>
-            <Input type="number" inputMode="decimal" min="0.001" step="any" value={kegLitres} onChange={(event) => setKegLitres(event.target.value)} />
+            <Input className="text-center" type="number" inputMode="decimal" min="0.001" step="any" value={kegLitres} onChange={(event) => setKegLitres(event.target.value)} />
           </label>
           <label className="block space-y-2"><span className="block text-sm font-medium">Kegs per month</span>
-            <Input type="number" inputMode="decimal" min="0" step="any" value={monthlyKegs} onChange={(event) => setMonthlyKegs(event.target.value)} />
+            <Input className="text-center" type="number" inputMode="decimal" min="0" step="any" value={monthlyKegs} onChange={(event) => setMonthlyKegs(event.target.value)} />
           </label>
           {servings.map((serving, index) => (
             <div key={serving} className="space-y-3">
             <label className="block space-y-2">
               <span className="block text-sm font-medium">Waste per {serving} mL pour (mL)</span>
-              <Input type="number" inputMode="decimal" min="0" step="any" value={waste[index]} onChange={(event) => {
+              <Input className="text-center" type="number" inputMode="decimal" min="0" step="any" value={waste[index]} onChange={(event) => {
                 const value = event.target.value;
                 setWaste((previous) => previous.map((entry, position) => position === index ? value : entry));
               }} />
             </label>
             <label className="block space-y-2">
               <span className="block text-sm font-medium">Selling price per {serving} mL glass (optional)</span>
-              <Input type="number" inputMode="decimal" min="0" step="any" value={prices[index]} onChange={(event) => {
+              <Input className="text-center" type="number" inputMode="decimal" min="0" step="any" value={prices[index]} onChange={(event) => {
                 const value = event.target.value;
                 setPrices((previous) => previous.map((entry, position) => position === index ? value : entry));
               }} />
@@ -109,8 +109,8 @@ export function BeerCostCalculator() {
                         ["Profit loss per month", validKegs ? period(profitLoss, kegs) : "—"],
                         ["Profit loss per year", validKegs ? period(profitLoss, kegs * 12) : "—"],
                       ].map(([label, value]) => (
-                        <div key={label} className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-x-3 border-t border-border pt-3">
-                          <dt className="text-muted-foreground">{label}</dt><dd className="min-w-0 break-words text-right font-medium tabular-nums">{value}</dd>
+                        <div key={label} className="space-y-1 border-t border-border pt-3">
+                          <dt className="text-muted-foreground">{label}</dt><dd className="min-w-0 break-words font-medium tabular-nums">{value}</dd>
                         </div>
                       ))}
                     </dl>
