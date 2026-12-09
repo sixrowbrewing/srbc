@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 export type ServiceSlug =
   | "operations"
   | "recipe"
+  | "functional-beverage-development"
   | "engineering"
   | "quality"
   | "strategy"

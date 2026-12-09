@@ -59,6 +59,7 @@ import auditImage from "@/assets/performance-audit.png";
 const heroImages: Record<ServiceSlug, StaticImageData> = {
   operations: operationsImage,
   recipe: recipeImage,
+  "functional-beverage-development": recipeImage,
   engineering: engineeringImage,
   quality: qualityImage,
   strategy: strategyImage,
@@ -184,6 +185,36 @@ export const services: ServiceDetail[] = [
       "Differentiated portfolio",
       "NA & functional beer expertise",
       "Competitive positioning",
+    ],
+  },
+  {
+    slug: "functional-beverage-development",
+    icon: TestTube2,
+    title: "Functional Beverage Development Consulting",
+    shortTitle: "Functional Beverages",
+    tagline: "Develop prebiotic sodas and other non-alcoholic drinks for commercial production",
+    description:
+      "Six Row Brewing helps beverage brands in India turn a product idea into a formula, a pilot trial, and a brief for their manufacturing partner.",
+    image: heroImages["functional-beverage-development"],
+    offerings: [
+      { icon: ClipboardList, name: "Product brief", description: "Define your target customer, market, flavour, pack size and cost per saleable unit." },
+      { icon: FlaskConical, name: "Formulation and bench prototypes", description: "Compare ingredient options and refine flavour, sweetness, acidity, mouthfeel and carbonation." },
+      { icon: TestTube2, name: "Pilot trial planning", description: "Set trial batch size, process checks and acceptance criteria for the intended equipment and pack." },
+      { icon: ShieldCheck, name: "Shelf-life testing plan", description: "Define what to monitor in the finished pack and what your laboratory and regulatory specialist need to verify." },
+      { icon: Factory, name: "Co-packer handover", description: "Prepare the formula, ingredient specifications and trial notes for discussion with your manufacturing partner." },
+      { icon: Coins, name: "Scale-up and costing", description: "Review yields, filling losses, supplier minimums and the cost per saleable pack before committing to a run." },
+    ],
+    process: [
+      { step: "Scope", description: "Agree the target market, product format, budget and launch volume." },
+      { step: "Prototype", description: "Compare bench samples and select a formula for pilot evaluation." },
+      { step: "Pilot", description: "Check the formula and process in the intended packaging and define follow-up testing." },
+      { step: "Handover", description: "Give the manufacturing partner a production brief and a list of checks for the first run." },
+    ],
+    outcomes: [
+      "A documented formula and ingredient specifications",
+      "A pilot trial plan and acceptance criteria",
+      "A shelf-life testing brief for the finished pack",
+      "A co-packer brief and cost assumptions",
     ],
   },
   {

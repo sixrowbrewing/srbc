@@ -27,7 +27,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!service) return { title: "Service not found" };
 
   return buildMetadata({
-    title: `${service.title} | Brewery Consulting`,
+    title: service.slug === "functional-beverage-development"
+      ? service.title
+      : `${service.title} | Brewery Consulting`,
     description: service.description,
     path: `/services/${service.slug}`,
     image: service.image.src,
@@ -40,6 +42,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   if (!service) notFound();
 
   const isAudit = service.slug === "audit";
+  const isFunctionalBeverage = service.slug === "functional-beverage-development";
 
   return (
     <>
@@ -93,7 +96,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         description={
           isAudit
             ? "Get a comprehensive performance audit and uncover opportunities to improve efficiency, reduce costs, and grow profitability."
-            : `Contact us today to discuss your ${service.title.toLowerCase()} needs.`
+            : isFunctionalBeverage
+              ? "Tell us your target market, pack size, launch volume and where you are in development."
+              : `Contact us today to discuss your ${service.title.toLowerCase()} needs.`
         }
         whatsappMessage={
           isAudit
@@ -103,7 +108,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         primary={
           isAudit
             ? { label: "Request audit", href: "/contact" }
-            : { label: "Contact us", href: "/contact" }
+            : { label: isFunctionalBeverage ? "Discuss your beverage project" : "Contact us", href: "/contact" }
         }
       />
       <script
