@@ -7,9 +7,10 @@ import { cn } from "@/lib/utils";
 interface ServiceCardProps {
   service: ServiceSummary;
   variant?: "default" | "compact";
+  imageSizes?: string;
 }
 
-export function ServiceCard({ service, variant = "default" }: ServiceCardProps) {
+export function ServiceCard({ service, variant = "default", imageSizes }: ServiceCardProps) {
   const Icon = service.icon;
   return (
     <Link
@@ -27,7 +28,7 @@ export function ServiceCard({ service, variant = "default" }: ServiceCardProps) 
           src={service.image}
           alt=""
           fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes={imageSizes ?? "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
           className="object-cover transition-transform duration-700 ease-smooth group-hover:scale-[1.04]"
         />
         <div

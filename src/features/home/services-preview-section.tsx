@@ -50,7 +50,11 @@ export function ServicesPreviewSection() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {featured.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
+            <ServiceCard
+              key={service.slug}
+              service={service}
+              imageSizes="(min-width: 1280px) 384px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 768px) calc((100vw - 88px) / 2), calc(100vw - 48px)"
+            />
           ))}
         </div>
       </Container>
