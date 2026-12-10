@@ -9,6 +9,7 @@ export function PostCard({ post }: { post: PostListItem }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
+      prefetch={false}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       aria-label={`Read: ${post.title}`}
     >

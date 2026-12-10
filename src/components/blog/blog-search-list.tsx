@@ -6,8 +6,11 @@ import { PostCard } from "@/components/blog/post-card";
 import { cn } from "@/lib/utils";
 import type { PostListItem } from "@/sanity/lib/types";
 
+const PAGE_SIZE = 12;
+
 export function BlogSearchList({ posts }: { posts: PostListItem[] }) {
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [category, setCategory] = useState<string | null>(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
@@ -54,6 +57,12 @@ export function BlogSearchList({ posts }: { posts: PostListItem[] }) {
     });
   }, [posts, query, category]);
 
+  function selectCategory(slug: string | null) {
+    setCategory(slug);
+    setVisibleCount(PAGE_SIZE);
+    setIsFilterOpen(false);
+  }
+
   const activeCategoryTitle = categories.find((c) => c.slug === category)?.title;
 
   return (
@@ -67,7 +76,10 @@ export function BlogSearchList({ posts }: { posts: PostListItem[] }) {
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
             placeholder="Search articles by name…"
             aria-label="Search articles by name"
             className="w-full rounded-full border border-border/80 bg-card py-3 pl-11 pr-4 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -105,10 +117,7 @@ export function BlogSearchList({ posts }: { posts: PostListItem[] }) {
                   type="button"
                   role="menuitemradio"
                   aria-checked={category === null}
-                  onClick={() => {
-                    setCategory(null);
-                    setIsFilterOpen(false);
-                  }}
+                  onClick={() => selectCategory(null)}
                   className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-foreground transition-colors hover:bg-muted"
                 >
                   All categories
@@ -122,10 +131,7 @@ export function BlogSearchList({ posts }: { posts: PostListItem[] }) {
                     type="button"
                     role="menuitemradio"
                     aria-checked={category === c.slug}
-                    onClick={() => {
-                      setCategory(c.slug);
-                      setIsFilterOpen(false);
-                    }}
+                    onClick={() => selectCategory(c.slug)}
                     className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-foreground transition-colors hover:bg-muted"
                   >
                     {c.title}
@@ -150,7 +156,7 @@ export function BlogSearchList({ posts }: { posts: PostListItem[] }) {
           </span>
           <button
             type="button"
-            onClick={() => setCategory(null)}
+            onClick={() => selectCategory(null)}
             className="font-semibold text-accent-hover hover:underline"
           >
             Clear filter
@@ -163,13 +169,29 @@ export function BlogSearchList({ posts }: { posts: PostListItem[] }) {
           No articles match your search.
         </p>
       ) : (
-        <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((post) => (
-            <li key={post._id}>
-              <PostCard post={post} />
-            </li>
-          ))}
-        </ul>
+        <div className="space-y-8">
+          <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.slice(0, visibleCount).map((post) => (
+              <li key={post._id}>
+                <PostCard post={post} />
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col items-center gap-3">
+            <p aria-live="polite" className="text-sm text-muted-foreground">
+              Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} articles
+            </p>
+            {visibleCount < filtered.length && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                className="rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Load more articles
+              </button>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
