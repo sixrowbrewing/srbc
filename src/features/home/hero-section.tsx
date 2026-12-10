@@ -39,7 +39,8 @@ export function HeroSection() {
               alt="Microbrewery brewing equipment"
               fill
               priority
-              placeholder="blur"
+              fetchPriority="high"
+              decoding="sync"
               quality={65}
               sizes="(min-width: 1280px) 584px, (min-width: 1024px) calc((100vw - 112px) / 2), (min-width: 768px) calc(100vw - 64px), calc(100vw - 48px)"
               className="object-cover"
