@@ -2,7 +2,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { Navigation } from "@/components/layout/navigation";
 import { Footer } from "@/components/layout/footer";
-// import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { organizationJsonLd } from "@/lib/seo";
 
 export default function SiteLayout({
@@ -21,7 +21,7 @@ export default function SiteLayout({
         {children}
       </main>
       <Footer />
-      {/* <WhatsAppButton /> */}
+      <WhatsAppButton />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
