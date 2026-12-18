@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Calculator, ChartNoAxesCombined, ClipboardList, FlaskConical, Users, FileText, Coins } from "lucide-react";
+import { ArrowUpRight, Calculator, ChartNoAxesCombined, ClipboardList, FlaskConical, Users, FileText, Coins, Snowflake } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { buttonVariants } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Brewing Tools for Brewery Owners and Brewers",
-  description: "Explore BrewYield for brewhouse efficiency, extract losses, batch costing and team collaboration, plus brewery ROI and draught beer cost calculators.",
+  description: "Explore BrewYield for brewhouse efficiency, extract losses, batch costing and team collaboration, plus brewery ROI and chiller sizing calculators.",
   path: "/tools",
 });
 
@@ -51,10 +51,12 @@ export default function ToolsPage() {
         <Link href="/blog/brewery-roi-calculator#brewery-roi-calculator" className={buttonVariants({ variant: "accent", size: "md" })}>Open ROI Calculator</Link>
       </section>
       <section className="mt-6 rounded-2xl border border-border bg-card p-6 md:p-10">
-        <h2 className="font-heading text-2xl font-semibold">Draught Beer Cost Calculator</h2>
-        <p className="my-4 max-w-2xl text-muted-foreground">Compare beer cost per 330 mL and 500 mL glass, including losses at the tap.</p>
-        <Link href="/tools/beer-cost-calculator" className={buttonVariants({ variant: "accent", size: "md" })}>Open Beer Cost Calculator</Link>
+        <Snowflake className="h-7 w-7 text-primary" aria-hidden />
+        <h2 className="mt-4 font-heading text-2xl font-semibold">Brewery Chiller Sizing Calculator</h2>
+        <p className="my-4 max-w-2xl text-muted-foreground">Estimate glycol chiller capacity from simultaneous tank cooling, pull-down time, additional process loads, existing capacity and a design safety margin.</p>
+        <Link href="/brewery-chiller-calculator" className={buttonVariants({ variant: "accent", size: "md" })}>Open Chiller Calculator</Link>
       </section>
     </Container>
   );
 }
+
