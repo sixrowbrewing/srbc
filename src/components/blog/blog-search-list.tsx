@@ -2,13 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ListFilter, Search } from "lucide-react";
-import { PostCard } from "@/components/blog/post-card";
+import { PostCard, type BlogEntry } from "@/components/blog/post-card";
 import { cn } from "@/lib/utils";
-import type { PostListItem } from "@/sanity/lib/types";
+
 
 const PAGE_SIZE = 12;
 
-export function BlogSearchList({ posts }: { posts: PostListItem[] }) {
+export function BlogSearchList({ posts }: { posts: BlogEntry[] }) {
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [category, setCategory] = useState<string | null>(null);

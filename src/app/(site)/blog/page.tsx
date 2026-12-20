@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { BlogEntry } from "@/components/blog/post-card";
 import { Container } from "@/components/shared/container";
 import { CtaSection } from "@/components/shared/cta-section";
 import { PageHero } from "@/features/services/page-hero";
@@ -29,11 +29,26 @@ export const metadata: Metadata = buildMetadata({
 export const revalidate = 3600;
 
 export default async function BlogPage() {
-  const posts = await sanityFetch<PostListItem[]>({
+  const cmsPosts = await sanityFetch<PostListItem[]>({
     query: postsQuery,
     // "category" so renaming/editing a category also revalidates this page.
     tags: ["post", "category"],
   });
+
+  const guide: BlogEntry = {
+    _id: "local-lauter-tun-guide",
+    slug: "lauter-tun-design-and-optimization",
+    title: "Lauter Tun Design and Optimization",
+    publishedAt: "2026-12-21T00:00:00Z",
+    excerpt: "Calculate grist loading, check wort velocity and learn how to spot a compacting grain bed with our illustrated guide and sizing calculator.",
+    localImage: {
+      src: "/lauter-tun-stierch.jpg",
+      alt: "Lauter tun at Anderson Valley Brewing Company, photographed by Sarah Stierch",
+    },
+    categories: [{ slug: "brewery-operations", title: "Brewery Operations" }],
+  };
+  const posts = [guide, ...cmsPosts.filter(post => post.slug !== guide.slug)]
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
   return (
     <>
@@ -44,17 +59,7 @@ export default async function BlogPage() {
       />
       <section className="py-16 md:py-24" aria-label="Blog posts">
         <Container>
-          <Link className="mb-8 block rounded-2xl border bg-card p-6 font-heading text-2xl font-semibold" href="/blog/lauter-tun-design-and-optimization">
-            Lauter tun design and optimization
-            <span className="mt-2 block font-sans text-base font-normal text-muted-foreground">Illustrated guide and sizing calculator →</span>
-          </Link>
-          {posts.length === 0 ? (
-            <p className="text-center text-muted-foreground">
-              No posts published yet. Check back soon.
-            </p>
-          ) : (
-            <BlogSearchList posts={posts} />
-          )}
+          <BlogSearchList posts={posts} />
         </Container>
       </section>
       <CtaSection

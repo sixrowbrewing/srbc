@@ -5,7 +5,18 @@ import { urlFor } from "@/sanity/lib/image";
 import type { PostListItem } from "@/sanity/lib/types";
 import { formatDate } from "@/lib/utils";
 
-export function PostCard({ post }: { post: PostListItem }) {
+export type BlogEntry = PostListItem | (Omit<PostListItem, "coverImage"> & {
+  localImage: { src: string; alt: string };
+});
+
+export function PostCard({ post }: { post: BlogEntry }) {
+  const cover = "localImage" in post
+    ? { ...post.localImage, lqip: undefined }
+    : {
+        src: urlFor(post.coverImage).width(800).height(500).fit("crop").auto("format").url(),
+        alt: post.coverImage?.alt ?? "",
+        lqip: post.coverImage?.lqip,
+      };
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -15,12 +26,12 @@ export function PostCard({ post }: { post: PostListItem }) {
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-primary-100">
         <Image
-          src={urlFor(post.coverImage).width(800).height(500).fit("crop").auto("format").url()}
-          alt={post.coverImage?.alt ?? ""}
+          src={cover.src}
+          alt={cover.alt}
           fill
           sizes="(min-width: 1152px) 342px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 768px) calc((100vw - 96px) / 2), (min-width: 640px) calc((100vw - 80px) / 2), calc(100vw - 48px)"
-          placeholder={post.coverImage?.lqip ? "blur" : "empty"}
-          blurDataURL={post.coverImage?.lqip}
+          placeholder={cover.lqip ? "blur" : "empty"}
+          blurDataURL={cover.lqip}
           className="object-cover transition-transform duration-700 ease-smooth group-hover:scale-[1.04]"
         />
       </div>
