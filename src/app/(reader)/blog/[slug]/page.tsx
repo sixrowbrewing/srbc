@@ -1,3 +1,4 @@
+import { guidePhoto } from "@/content/guide-photos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { findInternationalGuide, internationalPath } from "@/content/international-guides";
@@ -74,7 +75,8 @@ export async function generateMetadata({
   }
 
   const ogSource = post.seo?.ogImage ?? post.coverImage;
-  const image = ogSource
+  const photo = guidePhoto(post);
+  const image = photo ? new URL(photo.src, siteConfig.url).href : ogSource
     ? urlFor(ogSource).width(1200).height(630).fit("crop").auto("format").url()
     : undefined;
 
@@ -106,21 +108,24 @@ export default async function PostPage({ params }: PageProps) {
 
   // Rendered at the image's own aspect ratio — cover images are often
   // infographics, and a forced crop cuts off their headings and footers.
-  const heroDimensions = getImageDimensions(post.coverImage);
-  const heroImage = urlFor(post.coverImage)
+  const photo = guidePhoto(post);
+  const heroAlt = photo?.alt ?? post.coverImage?.alt ?? post.title;
+  const lqip = photo ? undefined : post.coverImage?.lqip;
+  const heroDimensions = photo ? { width: 1280, height: photo.height } : getImageDimensions(post.coverImage);
+  const heroImage = photo?.src ?? urlFor(post.coverImage)
     .width(1600)
     .fit("max")
     .auto("format")
     .url();
   // Larger source for the click-to-expand overlay, capped so a huge original
   // isn't served verbatim. Only fetched once the overlay opens.
-  const heroFullImage = urlFor(post.coverImage)
+  const heroFullImage = photo?.src ?? urlFor(post.coverImage)
     .width(3000)
     .fit("max")
     .auto("format")
     .url();
   // Social cards need a fixed 1.91:1, so this one stays cropped.
-  const shareImage = urlFor(post.coverImage)
+  const shareImage = photo ? new URL(photo.src, siteConfig.url).href : urlFor(post.coverImage)
     .width(1200)
     .height(630)
     .fit("crop")
@@ -218,19 +223,19 @@ export default async function PostPage({ params }: PageProps) {
                 {heroDimensions ? (
                   <ImageZoom
                     src={heroFullImage}
-                    alt={post.coverImage?.alt ?? post.title}
+                    alt={heroAlt}
                     width={heroDimensions.width}
                     height={heroDimensions.height}
                   >
                     <Image
                       src={heroImage}
-                      alt={post.coverImage?.alt ?? post.title}
+                      alt={heroAlt}
                       width={heroDimensions.width}
                       height={heroDimensions.height}
                       priority
                       sizes="(min-width: 1024px) 800px, 100vw"
-                      placeholder={post.coverImage?.lqip ? "blur" : "empty"}
-                      blurDataURL={post.coverImage?.lqip}
+                      placeholder={lqip ? "blur" : "empty"}
+                      blurDataURL={lqip}
                       className="h-auto w-full rounded-2xl bg-primary-100"
                     />
                   </ImageZoom>
@@ -238,17 +243,27 @@ export default async function PostPage({ params }: PageProps) {
                   <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-primary-100">
                     <Image
                       src={heroImage}
-                      alt={post.coverImage?.alt ?? post.title}
+                      alt={heroAlt}
                       fill
                       priority
                       sizes="(min-width: 1024px) 800px, 100vw"
-                      placeholder={post.coverImage?.lqip ? "blur" : "empty"}
-                      blurDataURL={post.coverImage?.lqip}
+                      placeholder={lqip ? "blur" : "empty"}
+                      blurDataURL={lqip}
                       className="object-cover"
                     />
                   </div>
                 )}
               </div>
+
+              {photo && (
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Photo by <a className="underline" href={`https://commons.wikimedia.org/wiki/File:${photo.file}`}>{photo.author}</a>
+                  {" · "}
+                  {photo.license ? (
+                    <a className="underline" href={`https://creativecommons.org/licenses/by-sa/${photo.license}/`}>CC BY-SA {photo.license}</a>
+                  ) : "Public domain"}
+                </p>
+              )}
 
               {consultingLink && (
                 <div className="mt-6 rounded-xl border border-border bg-muted p-5">

@@ -1,3 +1,4 @@
+import { guidePhoto } from "@/content/guide-photos";
 import type { Metadata } from "next";
 import type { BlogEntry } from "@/components/blog/post-card";
 import { Container } from "@/components/shared/container";
@@ -48,6 +49,11 @@ export default async function BlogPage() {
     categories: [{ slug: "brewery-operations", title: "Brewery Operations" }],
   };
   const posts = [guide, ...cmsPosts.filter(post => post.slug !== guide.slug)]
+    .map(post => {
+      if ("localImage" in post) return post;
+      const photo = guidePhoto(post);
+      return photo ? { ...post, localImage: { src: photo.src, alt: photo.alt } } : post;
+    })
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
   return (
