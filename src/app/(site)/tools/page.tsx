@@ -61,6 +61,14 @@ export default function ToolsPage() {
         <p className="my-4 max-w-2xl text-muted-foreground">Compare beer cost per 330 mL and 500 mL glass, including losses at the tap.</p>
         <Link href="/tools/beer-cost-calculator" className={buttonVariants({ variant: "accent", size: "md" })}>Open Beer Cost Calculator</Link>
       </section>
+      <section className="mt-6 rounded-2xl border border-border bg-card p-6 md:p-10">
+        <h2 className="font-heading text-2xl font-semibold">Lauter Tun Sizing Calculator</h2>
+        <p className="my-4 text-muted-foreground">Calculate false bottom area, grist loading, runoff rates and collection time.</p>
+        <div className="flex flex-wrap items-center gap-5">
+          <Link href="/blog/lauter-tun-design-and-optimization#calculator" className={buttonVariants({ variant: "accent", size: "md" })}>Open Lauter Calculator</Link>
+          <Link href="/blog/lauter-tun-design-and-optimization" className="underline">Read the illustrated guide</Link>
+        </div>
+      </section>
     </Container>
   );
 }

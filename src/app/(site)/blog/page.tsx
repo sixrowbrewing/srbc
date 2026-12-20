@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/shared/container";
 import { CtaSection } from "@/components/shared/cta-section";
 import { PageHero } from "@/features/services/page-hero";
@@ -43,6 +44,10 @@ export default async function BlogPage() {
       />
       <section className="py-16 md:py-24" aria-label="Blog posts">
         <Container>
+          <Link className="mb-8 block rounded-2xl border bg-card p-6 font-heading text-2xl font-semibold" href="/blog/lauter-tun-design-and-optimization">
+            Lauter tun design and optimization
+            <span className="mt-2 block font-sans text-base font-normal text-muted-foreground">Illustrated guide and sizing calculator →</span>
+          </Link>
           {posts.length === 0 ? (
             <p className="text-center text-muted-foreground">
               No posts published yet. Check back soon.
