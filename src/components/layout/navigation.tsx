@@ -208,7 +208,7 @@ export function Navigation() {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-border bg-background md:hidden"
+          className="border-t border-border bg-background lg:hidden"
         >
           <Container className="py-4">
             <ul className="flex flex-col gap-1">
