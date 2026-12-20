@@ -13,7 +13,6 @@ import { services } from "@/content/services";
 import logo from "@/assets/srbclogo.png";
 
 const calculatorPath = "/blog/brewery-roi-calculator";
-const calculatorHref = `${calculatorPath}#brewery-roi-calculator`;
 const chillerCalculatorPath = "/brewery-chiller-calculator";
 
 export function Navigation() {
@@ -153,34 +152,8 @@ export function Navigation() {
             </li>
 
             <li>
-              <Link href="/tools" className={cn("text-sm font-medium transition-colors", pathname.startsWith("/tools") ? "text-primary" : "text-foreground/75 hover:text-primary")}>
+              <Link href="/tools" className={cn("text-sm font-medium transition-colors", pathname.startsWith("/tools") || pathname === calculatorPath || pathname === chillerCalculatorPath ? "text-primary" : "text-foreground/75 hover:text-primary")}>
                 Brewing Tools
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={calculatorHref}
-                className={cn(
-                  "text-sm font-medium transition-colors",
-                  pathname === calculatorPath
-                    ? "text-primary"
-                    : "text-foreground/75 hover:text-primary",
-                )}
-              >
-                Brewery ROI Calculator
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={chillerCalculatorPath}
-                className={cn(
-                  "text-sm font-medium transition-colors",
-                  pathname === chillerCalculatorPath
-                    ? "text-primary"
-                    : "text-foreground/75 hover:text-primary",
-                )}
-              >
-                Chiller Calculator
               </Link>
             </li>
             <li>
@@ -285,24 +258,6 @@ export function Navigation() {
               </li>
               <li>
                 <Link
-                  href={calculatorHref}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-md px-3 py-3 text-base font-medium text-foreground hover:bg-muted"
-                >
-                  Brewery ROI Calculator
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={chillerCalculatorPath}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-md px-3 py-3 text-base font-medium text-foreground hover:bg-muted"
-                >
-                  Brewery Chiller Calculator
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/blog"
                   className="block rounded-md px-3 py-3 text-base font-medium text-foreground hover:bg-muted"
                 >
@@ -335,4 +290,3 @@ export function Navigation() {
     </header>
   );
 }
-
