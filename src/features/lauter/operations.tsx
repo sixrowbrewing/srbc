@@ -1,31 +1,5 @@
 const panel = "space-y-3 rounded-2xl border bg-[#f6f7f1] p-4 text-[#193e31] sm:p-6";
 
-export function RunoffGraph() {
-  return (
-    <figure className={panel}>
-      <h3 className="font-semibold">Wort velocity during a 550 L collection</h3>
-      <svg viewBox="0 0 360 206" role="img" aria-label="A steady ramp from 3.01 to 12.03 millimetres per minute over 64.7 minutes, averaging 7.52." fontSize="12" fill="currentColor">
-        <text x="6" y="13">Velocity (mm/min)</text>
-        {[0,3,6,9,12].map(v => (
-          <g key={v} transform={`translate(32 ${158-v*10})`}>
-            <path d="M0 0H300" stroke="#cbd6cc"/>
-            <text x="-9" y="4" textAnchor="end">{v}</text>
-          </g>
-        ))}
-        <path d="M32 158V127.9L332 37.7V158Z" fill="#b8dacf" opacity=".6"/>
-        <path d="M32 127.9L332 37.7" stroke="#17634d" strokeWidth="3"/>
-        <path d="M32 82.8H332" stroke="#974513" strokeDasharray="4 3"/>
-        <text x="36" y="76" fill="#974513">Mean 7.52</text>
-        <circle cx="32" cy="127.9" r="4"/><circle cx="332" cy="37.7" r="4"/>
-        <text x="39" y="115">3.01</text><text x="332" y="27" textAnchor="end">12.03</text>
-        {[0,15,30,45,64.7].map(t => <text key={t} x={32+300*t/64.7} y="174" textAnchor="middle">{t}</text>)}
-        <text x="182" y="199" textAnchor="middle">Collection time (min)</text>
-      </svg>
-      <figcaption className="text-sm">Worked example for the 1.2 m tun. The shaded area represents the depth of wort collected across the floor. Time starts when wort goes to the kettle and excludes pauses and recirculation.</figcaption>
-    </figure>
-  );
-}
-
 function GrainSection({ compact }: { compact: boolean }) {
   return (
     <div className="text-center text-sm">

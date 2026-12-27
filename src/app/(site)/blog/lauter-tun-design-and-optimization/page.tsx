@@ -1,4 +1,4 @@
-import { PressureGuide, RunoffGraph, Troubleshooting, Vorlauf } from "@/features/lauter/operations";
+import { PressureGuide, Troubleshooting, Vorlauf } from "@/features/lauter/operations";
 import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
@@ -6,8 +6,8 @@ import { LauterCalculator } from "@/features/lauter/calculator";
 import { GrainBeds } from "@/features/lauter/grain-beds";
 
 export const metadata = buildMetadata({
-  title: "Lauter Tun Design and Optimization | Grist Loading Calculator",
-  description: "Measure false bottom area, compare grist loading and estimate wort runoff with a worked 5 hL brewing example and a lauter tun sizing calculator.",
+  title: "Lauter Tun Design and Optimization | Runoff Planning Calculator",
+  description: "Plan wort collection from pre-boil volume and target time. Calculate grist loading, open area and average runoff, then compare six industrial lauter tuns.",
   path: "/blog/lauter-tun-design-and-optimization",
 });
 
@@ -19,7 +19,7 @@ export default function LauterGuide() {
       <header>
         <Link className="text-sm font-semibold text-primary underline" href="/tools">← Brewing Tools</Link>
         <h1 className="mt-6 font-heading text-4xl font-semibold leading-tight sm:text-5xl">Lauter tun design and optimization</h1>
-        <p className="my-5 max-w-2xl text-lg leading-8">How much grist can your false bottom carry, and how quickly can you collect wort without compacting the bed? Start with the diameter, then check the flow against what happens on brew day.</p>
+        <p className="my-5 max-w-2xl text-lg leading-8">How fast do you need to collect wort to reach the kettle on time? Start with your pre-boil volume and collection window, then compare the required flow with previous brews.</p>
         <a href="#calculator" className="inline-block rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Use the sizing calculator ↓</a>
       </header>
       <figure className="my-8">
@@ -62,7 +62,7 @@ export default function LauterGuide() {
         <GrainBeds />
         <p>On the same 1.2 m floor, cutting the grist from 125 kg to 80 kg drops loading from 110.5 to 70.7 kg/m². With a similar crush and packing, the bed will usually be shallower. Wort has a shorter path through the grain, so the pressure drop can be lower at the same flow. If the wort clears and extract recovery holds up, a lighter bed can work well.</p>
         <p>A <a className="underline" href="https://byo.com/articles/lautering-for-all-grain-brewers/">very shallow bed</a> can let fine particles pass through. You may spend longer recirculating to clear the wort. Uneven sparging can also wash some areas faster than others, leaving extract behind even when the kettle fills quickly.</p>
-        <p>On a light brew, check that grain covers the whole floor evenly. Return wort gently during vorlauf, distribute sparge water across the bed and compare clarity, differential pressure and extract recovery with previous batches. Check the maker’s minimum bed depth. The target loading below is a comparison value, not a universal minimum.</p>
+        <p>On a light brew, check that grain covers the whole floor evenly. Return wort gently during vorlauf, distribute sparge water across the bed and compare clarity, differential pressure and extract recovery with previous batches. Check the maker’s minimum bed depth. The three loadings in the illustration are examples.</p>
         <h2 id="measure" className="scroll-mt-28">How to measure a wedge-wire screen</h2>
         <figure className="rounded-2xl bg-[#f4f5ef] p-4">
           <svg viewBox="0 0 420 155" role="img" aria-label="Cross section of three wedge wires. Wire width spans one flat top. Slot width spans the clear gap between adjacent tops." className="w-full">
@@ -77,32 +77,23 @@ export default function LauterGuide() {
           <figcaption className="text-sm">Cross-section, enlarged for clarity. Measure the flat top of one wire and the clear gap beside it at the grain-facing surface. The gap widens underneath.</figcaption>
         </figure>
         <p><strong>Open area (%) = 100 × slot width ÷ (slot width + wire width).</strong> With a 0.7 mm gap and a 5 mm wire, the screen is 12.28% open. That gives about 0.1389 m² of openings on this floor before allowing for supports. This formula assumes evenly spaced parallel wires. It does not apply to punched plates.</p>
-        <p>For flow, divide litres entering the kettle by elapsed minutes. Measure once just after recirculation ends and again near the end of collection, before throttling down. For example, 17 L and 68 L in separate five-minute intervals give 3.4 and 13.6 L/min.</p>
+        <p>Use the volume you expect to collect from the tun. If you add water directly to the kettle, subtract it from the pre-boil target. Count from the first wort entering the kettle to the last runnings. Include any pauses within that window.</p>
       </div>
       <LauterCalculator />
       <div className="space-y-5 leading-7 [&_h2]:pt-4 [&_h2]:font-heading [&_h2]:text-3xl [&_h2]:font-semibold [&_a]:underline">
-        <h2 id="runoff" className="scroll-mt-28">From measured flow to wort velocity</h2>
-        <p>A 1 mm layer over 1 m² holds 1 litre. Divide each flow rate in L/min by the full plan area in m² to get superficial wort velocity in mm/min. With 1.131 m², the two readings give 3.01 and 12.03 mm/min. Dividing by slot area instead would describe liquid moving through the openings.</p>
-        <p>Suppose a 5 hL brew needs 550 L in the kettle before boiling. If flow rises evenly over time, the average is halfway between the two rates, about 8.5 L/min. Dividing 550 by that average gives <strong>64.7 minutes</strong>. Holding the initial rate for longer will extend collection. For a stepped schedule, multiply each rate by the minutes at that step and add the litres collected.</p>
-        <RunoffGraph />
-        <p>Carakale proposed starting near 18 L/min and finishing near 70 L/min on a 5.98 m² floor, roughly 3 and 12 mm/min. Increase the draw gradually as the wort thins, provided pressure and clarity remain stable. A larger tun needs more litres per minute to achieve the same velocity.</p>
-        <h2>Why two time estimates can agree by chance</h2>
-        <figure className="space-y-3 rounded-2xl bg-card p-5 shadow-sm ring-1 ring-border">
-          <div className="flex justify-between text-sm font-semibold"><span>Grist (kg/m²)</span><span>Case study time (min)</span></div>
-          {[100,125,150,175,200,225,250,275,300].map(load => (
-            <div key={load} className="flex items-center gap-3 text-sm tabular-nums">
-              <span className="w-8">{load}</span><div className="flex-1"><div className="h-3 rounded-full bg-primary" style={{width: load / 3 + "%"}} /></div>
-              <span className="w-12 text-right">{(load * 581 / 1000).toLocaleString("en-US",{maximumFractionDigits:1})}</span>
-            </div>
-          ))}
-          <figcaption className="pt-2 text-sm text-muted-foreground">Illustrative relationship from the <a href={study}>Carakale lautering analysis</a>. Each bar uses 0.581 minutes per kg/m² of loading.</figcaption>
-        </figure>
-        <p>The study derived its factor from a 90-minute example at 155 kg/m². Applied to 110.5 kg/m², it gives 64.2 minutes. That is close to our collection estimate, but change the kettle target to 650 L and the calculator gives 76.5 minutes. The loading graph stays at 64.2. Use the graph to understand the case study and the calculator to test your collection plan.</p>
-        <details className="rounded-2xl border p-4">
-          <summary className="cursor-pointer font-semibold">Check the case study numbers before using them</summary>
-          <p className="mt-3">Page 7 lists 1,324 kg on 5.98 m² for Blonde Ale. That gives 221.4 kg/m², while the table reports 209 kg/m². Applying the same factor to the calculated loading gives about 129 minutes instead of 121.</p>
-          <p className="mt-3">Pages 10–11 suggest collecting about 3,000 L of first wort in 45 minutes before increasing flow. That requires an average of 66.7 L/min. Holding 18 L/min would collect only 810 L in 45 minutes and take about 167 minutes to collect 3,000 L. Check the volume at each stage against actual flow records.</p>
-        </details>
+        <h2 id="runoff" className="scroll-mt-28">How to plan a 550 L collection</h2>
+        <p>Suppose a 5 hL brew needs 550 L before boiling. You have 75 minutes after recirculation to collect it. The 1,200 mm false bottom gives you 1.131 m² of filtration area.</p>
+        <ol className="list-decimal space-y-3 pl-5">
+          <li><strong>Required average flow.</strong> Divide 550 L by 75 minutes to get <strong>7.33 L/min</strong> at the kettle.</li>
+          <li><strong>Superficial wort velocity.</strong> Divide flow by the full filtration area to get <strong>6.48 mm/min</strong>. A 1 mm layer over 1 m² holds one litre. Using only the slot area would give the velocity through the openings.</li>
+          <li><strong>Specific runoff rate.</strong> Multiply velocity by 0.6 to express the same rate in hectolitres per square metre per hour, or <strong>3.89 hL/m²/h</strong>.</li>
+        </ol>
+        <p>At 30 minutes, a steady draw would have collected 220 L. If the kettle holds only 180 L, you need another 370 L in 45 minutes, or 8.22 L/min on average. Check pressure and clarity before increasing flow. Allow more time if the bed is tightening.</p>
+        <h2>What the industrial comparison tells you</h2>
+        <p>The <a href="#calculator">comparison graph</a> uses the effective area, collected wort volume and first plus weak wort time for six commercial tuns in <a href="https://mediatum.ub.tum.de/download/619244/619244.pdf#page=136">Florian Kühbeck’s Weihenstephan research, Table 2</a>. Each dot represents one calculated average. The shaded band spans 7.08–11.73 mm/min (4.25–7.04 hL/m²/h).</p>
+        <p>The 550 L example falls below this band. Its grist loading of 110.5 kg/m² also falls below the reported 136.5–218.3 kg/m². A slower collection can be intentional. There is no reason to accelerate solely to reach the band.</p>
+        <p>Tuns B and D carried similar loads of 179.2 and 183.4 kg/m², yet averaged 7.08 and 11.73 mm/min. Geometry, crush and wort viscosity can change how a bed drains. <a href="https://brewingscience.de/index.php/brewingscience/article/view/760">Research on lautering models</a> identifies viscosity and the size distribution of fine particles as important variables.</p>
+        <p>Many different combinations of starting and finishing rates can deliver the same volume. The calculator gives the average your schedule requires. Use your own runoff records and the tun manufacturer’s guidance to choose a starting rate and adjust it during collection.</p>
         <Vorlauf />
         <h2 id="pressure" className="scroll-mt-28">Read pressure and flow together</h2>
         <p>Darcy’s law describes flow through a porous bed. In simplified form, pressure loss equals viscosity × bed depth × superficial velocity ÷ permeability, using consistent SI units. As a bed compacts, permeability falls. Trying to maintain flow can then increase the pressure difference further.</p>
